@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyFlow — Study Planner</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">📚 StudyFlow</h1>
+      <div class="header-right">
+        <span class="pill" id="totalSubjects">0 subjects</span>
+        <button id="darkBtn" onclick="toggleDark()">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h2>Plan Smart. <span>Study Less. Score More.</span></h2>
+    <p>Add your subjects — we'll build your priority study plan.</p>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- LEFT SIDEBAR -->
+    <aside>
+
+      <!-- Today's Focus -->
+      <div class="card focus-card">
+        <p class="card-label">⚡ Today's Focus</p>
+        <p id="focusText" class="muted">Add subjects to see your focus.</p>
+        <p id="focusName" class="big-text hidden"></p>
+        <p id="focusMeta" class="muted hidden"></p>
+      </div>
+
+      <!-- Add Subject Form -->
+      <div class="card">
+        <p class="card-label">➕ Add Subject</p>
+
+        <label>Subject Name</label>
+        <input type="text" id="subjectName" placeholder="e.g. Organic Chemistry"/>
+        <span class="error" id="errName"></span>
+
+        <div class="two-col">
+          <div>
+            <label>Difficulty</label>
+            <select id="difficulty">
+              <option value="">Select</option>
+              <option value="1">Easy</option>
+              <option value="2">Medium</option>
+              <option value="3">Hard</option>
+            </select>
+            <span class="error" id="errDiff"></span>
+          </div>
+          <div>
+            <label>Preparation</label>
+            <select id="prepLevel">
+              <option value="">Select</option>
+              <option value="1">High</option>
+              <option value="2">Medium</option>
+              <option value="3">Low</option>
+            </select>
+            <span class="error" id="errPrep"></span>
+          </div>
+        </div>
+
+        <label>Exam Date</label>
+        <input type="date" id="examDate"/>
+        <span class="error" id="errDate"></span>
+
+        <button class="btn-primary" onclick="addSubject()">+ Add Subject</button>
+      </div>
+
+      <!-- Nearest Exam -->
+      <div class="card exam-card">
+        <p class="card-label">📅 Nearest Exam</p>
+        <p id="examText" class="muted">No exams added yet.</p>
+        <p id="examName" class="big-text hidden"></p>
+        <p id="examDays" class="muted hidden"></p>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <section>
+
+      <!-- Subjects Header -->
+      <div class="row-between">
+        <h3>Your Subjects</h3>
+        <button class="btn-danger" onclick="resetPlanner()">↺ Reset</button>
+      </div>
+
+      <!-- Subject Cards -->
+      <div id="subjectsGrid">
+        <div id="emptyState" class="empty">
+          <p>📭 No subjects yet. Add one to get started!</p>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <div class="center">
+        <button class="btn-generate" onclick="generatePlan()">✨ Generate Study Plan</button>
+      </div>
+
+      <!-- Study Plan Output -->
+      <div id="planSection" class="hidden">
+        <h3>📋 Your Study Plan</h3>
+        <div id="planList"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>Made with ❤️ by <strong>Riddhi</strong></footer>
+
+  <!-- EDIT MODAL -->
+  <div id="modal" class="modal-bg hidden">
+    <div class="modal">
+      <div class="row-between">
+        <h3>Edit Subject</h3>
+        <button onclick="closeModal()">✕</button>
+      </div>
+      <label>Subject Name</label>
+      <input type="text" id="editName"/>
+      <div class="two-col">
+        <div>
+          <label>Difficulty</label>
+          <select id="editDiff">
+            <option value="1">Easy</option>
+            <option value="2">Medium</option>
+            <option value="3">Hard</option>
+          </select>
+        </div>
+        <div>
+          <label>Preparation</label>
+          <select id="editPrep">
+            <option value="1">High</option>
+            <option value="2">Medium</option>
+            <option value="3">Low</option>
+          </select>
+        </div>
+      </div>
+      <label>Exam Date</label>
+      <input type="date" id="editDate"/>
+      <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
